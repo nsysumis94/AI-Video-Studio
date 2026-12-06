@@ -1,0 +1,14 @@
+{
+  "topic": "如何把一個想法講清楚",
+  "series": "練習製片",
+  "sources": ["自編的安裝測試文字，請換成你的資料來源。"],
+  "voice": "Fola",
+  "tts_model": "Gemini 3.8 Flash TTS",
+  "direction": "語氣輕鬆，每個步驟之間稍微停頓。",
+  "images": {"desk": "橫式書桌照片，筆記本靠右，左半部留暗色空間，無文字。"},
+  "scenes": [
+    {"layout":"hero","image":"desk","title":"一個想法","detail":"怎麼講清楚？","lines":["想把一個想法講清楚嗎？"]},
+    {"layout":"flow","image":"desk","title":"從問題開始","lines":["先說你遇到了什麼問題。","再舉一個例子。","最後，告訴大家可以怎麼做。"],"items":[[1,"提問","遇到什麼問題？"],[2,"舉例","實際發生了什麼？"],[3,"行動","接下來怎麼做？"]]},
+    {"layout":"hero","image":"desk","title":"換你試試看","detail":"從一個問題開始","lines":[]}
+  ]
+}

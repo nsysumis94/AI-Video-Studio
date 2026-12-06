@@ -1,0 +1,4 @@
+interface:
+  display_name: "AI Video Studio"
+  short_description: "提供主題與背景資料，自動製作台灣華語配音、動畫與繁中字幕影片"
+  default_prompt: "使用 $ai-video-studio，依照我提供的主題與背景資料完成一支影片，使用現有訂閱與本機工具。"
