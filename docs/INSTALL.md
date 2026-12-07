@@ -47,10 +47,20 @@ brew install git python ffmpeg openai-whisper
 
 ## 二、取得專案與安裝
 
-在 GitHub 的 Code 選單複製 HTTPS 網址，替換下面的 YOUR-ACCOUNT 和實際倉庫名稱。最後一個參數指定本機目錄名稱。
+若專案為私人倉庫，請擁有者先邀請你的 GitHub 帳號，接受邀請後確認能在瀏覽器讀取程式碼。首次用 HTTPS 下載私人倉庫，可以先用 GitHub CLI 完成登入。已有可用 Git 憑證或 SSH 設定時可直接下載。
 
 ```sh
-git clone https://github.com/YOUR-ACCOUNT/AI-Video-Studio.git AI-Video-Studio
+brew install gh
+gh auth login
+gh auth setup-git
+```
+
+登入時選 GitHub.com、HTTPS 和瀏覽器驗證。若顯示 Repository not found，先確認網址和 gh auth status 的帳號。使用 SSH 時，複製 Code 選單中的 SSH 網址。
+
+在 GitHub 的 Code 選單複製 HTTPS 網址。若使用自己的副本，請替換為該倉庫網址。最後一個參數指定本機目錄名稱。
+
+```sh
+git clone https://github.com/nsysumis94/AI-Video-Studio.git AI-Video-Studio
 cd AI-Video-Studio
 ```
 
@@ -62,7 +72,7 @@ chmod +x install.sh studio
 ./studio doctor
 ```
 
-安裝程式檢查工具、建立 .venv、安裝 Python 套件並執行環境檢查。之後直接用 ./studio。多個 Python 並存時，可在第一次安裝指定直譯器。
+安裝程式檢查工具、建立 .venv、安裝 Python 套件並執行環境檢查。之後直接用 ./studio。首次安裝優先使用 Homebrew 的 Python，找不到時使用 PATH 中的 python3。若要指定其他直譯器，可設定 PYTHON。
 
 ```sh
 PYTHON="$(brew --prefix)/bin/python3" ./install.sh
@@ -76,6 +86,8 @@ say -v '?' | grep zh_TW
 ./studio build episodes/hello --local-voice --voice Meijia --rate 165 --local-art
 open episodes/hello/builds
 ```
+
+若清單中缺少 Meijia，先在系統設定下載台灣中文語音，或將 --voice 改成清單中其他 zh_TW 名稱。
 
 第一次對時會下載 Whisper base 權重，預設快取在 ~/.cache/whisper。之後相同模型可離線執行。看到時間戳目錄內的 film.mp4、captions.srt、preview.jpg 和 result.json 即表示合成及完整解碼已完成。播放確認繁中、有聲音、字幕對時。重跑時只執行 build，init 只用於新目錄。
 

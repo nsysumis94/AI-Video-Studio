@@ -7,7 +7,7 @@
 | 現象 | 處理方式 |
 |---|---|
 | Permission denied | 在根目錄執行 `chmod +x install.sh studio`。確認有權在目錄建立檔案 |
-| 找不到指令 | 開新終端機，確認 `brew --prefix`、`which ffmpeg ffprobe whisper`。從 GUI 啟動的 Codex 若未繼承 PATH，讓它先載入 Homebrew shellenv |
+| 找不到指令 | 開新終端機，確認 `brew --prefix`、`which ffmpeg ffprobe whisper`。安裝器與 ./studio 會補上標準 Homebrew 路徑。若使用自訂安裝位置，先載入該位置的 Homebrew shellenv |
 | Python 套件或虛擬環境失效 | 進入根目錄，將 .venv 重新命名為未使用的備份名稱，再跑 ./install.sh。搬動專案後也可如此處理 |
 | 找不到技能或讀到另一份同名技能 | 開專案根目錄並開新對話。直接引用本專案的 .agents/skills/ai-video-studio/SKILL.md。ZIP 解壓時保留隱藏目錄 |
 | 無法控制 Chrome | 確認桌面程式、擴充功能、使用者設定檔與登入狀態。也可手動下載 narration.wav |

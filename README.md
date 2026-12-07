@@ -13,7 +13,7 @@
 
 ## 快速試跑
 
-適用於已安裝 Homebrew 的 macOS。第一次執行需要網路下載套件和 Whisper 模型。先在專案根目錄開啟終端機。
+適用於已安裝 Homebrew 的 macOS。若你第一次使用私人倉庫，請先依[取得專案與安裝](docs/INSTALL.md#二取得專案與安裝)接受邀請並完成 GitHub 登入。第一次執行需要網路下載套件和 Whisper 模型。先在專案根目錄開啟終端機。
 
 ```sh
 brew install python ffmpeg openai-whisper
