@@ -106,6 +106,14 @@ open episodes/hello/builds
 2. 確認所選模型與工作模式在當前帳戶有免費或已含額度。檢查專案、金鑰選擇及計費提示。Google AI Pro、AI Studio 與 Gemini API 的權益分別查核。若頁面要求付費金鑰或計費不明，選擇本機語音。
 3. 建立單人對話，挑一個可用聲線，在 Style 加入台灣華語指示。用一句公開文字試音，確認能下載 WAV。記下實際聲線和下載資料夾。介面名稱依版本可能不同。[語音文件](https://ai.google.dev/gemini-api/docs/speech-generation) · [官方定價](https://ai.google.dev/gemini-api/docs/pricing)
 
+#### 用 API 金鑰自行產生配音（選配）
+
+Google AI Studio 的 API Keys 頁面可以建立 Gemini API 金鑰。金鑰供你自己的程式呼叫 Gemini TTS。製片指令 `./studio build` 讀取本機的 `narration.wav`，目前沒有讀取金鑰或呼叫 Gemini 的功能。若在 AI Studio 網頁選取付費專案的金鑰，網頁用量也會依該金鑰的專案計費。[AI Studio 網頁計費說明](https://aistudio.google.com/docs/billing#is-AI-Studio-free)
+
+1. 若要維持零額外 API 費用，在 AI Studio 的 Projects 頁面確認要使用的 Google Cloud 專案屬於 **Free Tier**，並在定價表確認所選 TTS 模型及請求模式有免費輸入與輸出額度。以當下帳戶的可用額度為準。遇到免費額度用盡或要求啟用計費時，可以改用網頁工作台現有額度、本機語音或自備錄音。[專案與計費](https://aistudio.google.com/docs/billing) · [模型定價](https://aistudio.google.com/docs/pricing)
+2. 在 API Keys 頁面為該專案建立金鑰。將它存為配音程式執行環境的 `GEMINI_API_KEY`，或由密鑰管理工具注入。保留在自己的執行環境，避免寫入分鏡、原始碼、Git 或影片畫面。[Google 金鑰設定](https://aistudio.google.com/docs/api-key)
+3. 依使用手冊將 Gemini TTS 產生的 WAV 存入本集資料夾，再執行預覽與出片。[把 API 配音接回製片流程](USAGE.md#把-api-配音接回製片流程)
+
 ### 3. Claude Code（選配）
 
 1. 依官方安裝頁裝 Claude Code，執行 `claude`，以含 Claude Code 用量的 Claude 帳號登入。若先前用過 API，檢查登入來源與環境設定，避免沿用付費 API 憑證。[安裝](https://code.claude.com/docs/en/setup) · [訂閱資格](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)

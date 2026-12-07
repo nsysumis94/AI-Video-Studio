@@ -68,6 +68,17 @@ ffmpeg -i recording.m4a -ar 24000 -ac 1 episodes/my-video/narration.wav
 
 更改 speaker.json、direction.txt 或圖像描述後，請更新來源 plan.json 並重新生成相關素材。每次 prepare 或 build 會從計畫重寫交接檔。已錄好的 WAV 會保留原本的音色。重新配音後再執行 build，就會依新聲音重新對時。
 
+### 把 API 配音接回製片流程
+
+若要從自己的程式自動產生旁白，先依安裝手冊設定 Free Tier 專案和金鑰。完成分鏡後，執行 `./studio build episodes/my-video --prepare`。把產生的 `speech.txt` 當作 Gemini TTS 的台詞，將 `direction.txt` 的台灣華語和語氣要求放在風格設定。可從 Google 的單人配音範例開始，挑選帳戶可用的模型和聲線，將輸出存為 WAV 音檔。[金鑰與費用設定](INSTALL.md#用-api-金鑰自行產生配音選配) · [Gemini TTS 單人配音範例](https://aistudio.google.com/docs/speech-generation#single-speaker)
+
+把音檔存為 `episodes/my-video/narration.wav`，放在 `plan.json` 同一層。如果這一集已有手調過的 `timings.json`，先備份並移出本集目錄，讓程式用新配音重新對時。使用這份 WAV 時直接執行以下指令。背景若也要走本機圖形，可另外加上 `--local-art`。
+
+```sh
+./studio build episodes/my-video --preview
+./studio build episodes/my-video
+```
+
 ### 全部命令列選項
 
 | 命令或參數 | 用途 |
