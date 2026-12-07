@@ -1,0 +1,12 @@
+{
+  "layout":"diagram","title":"封包沿著路徑傳送","background":"#102036",
+  "lines":["訊息出發。","經過路由器，抵達目的地。"],
+  "tracks":{"travel":[[1,0,0],[2,0,0.5],[2,0.85,1]]},
+  "layers":[
+    {"type":"path","points":[[300,610],[960,430],[1620,610]],"color":"#506078"},
+    {"type":"path","points":[[300,610],[960,430],[1620,610]],"progress":"$travel","dot":22,"color":"#ffbd73"},
+    {"type":"text","x":300,"y":700,"text":"來源"},
+    {"type":"text","x":960,"y":340,"text":"路由器"},
+    {"type":"text","x":1620,"y":700,"text":"目的地"}
+  ]
+}

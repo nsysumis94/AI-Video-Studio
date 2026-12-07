@@ -12,7 +12,9 @@ import tempfile
 from datetime import datetime
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image, ImageColor, ImageDraw
+
+from diagram import validate_diagram
 
 HERE = Path(__file__).resolve().parent
 STYLE = "Native Taipei Taiwanese Mandarin, zh-TW. 台灣科技節目主持人，像坐在朋友旁邊分享自己的經驗。自然連音，避免兒化和廣告腔，問句稍停，重點詞輕輕強調。只念台詞。"
@@ -52,8 +54,17 @@ def validate(plan):
     spoken = []
     for i, board in enumerate(plan["scenes"]):
         layout = board["layout"]
-        name = board["image"]
-        if not re.fullmatch("[a-z][a-z0-9_-]*", name) or name not in plan["images"]:
+        if board.get("transition", "auto") not in ("auto", "fade", "wipe", "cut"):
+            raise ValueError("未知轉場")
+        if "accent" in board:
+            ImageColor.getrgb(board["accent"])
+        solid = layout == "diagram" and "background" in board
+        if solid and "image" in board:
+            raise ValueError("diagram 請選擇 background 或 image")
+        name = board.get("image", "")
+        if not solid and (
+            not re.fullmatch("[a-z][a-z0-9_-]*", name) or name not in plan["images"]
+        ):
             raise ValueError("背景名稱錯誤 " + name)
         lines = board["lines"]
         if not lines and (i == 0 or i != len(plan["scenes"]) - 1 or layout != "hero"):
@@ -64,7 +75,9 @@ def validate(plan):
             raise ValueError("請檢查標題與字幕")
         if any(not any(c.isalnum() for c in line) for line in lines):
             raise ValueError("每段字幕至少需要一個文字或數字")
-        if layout != "hero":
+        if layout == "diagram":
+            validate_diagram(board)
+        elif layout != "hero":
             if layout not in ("flow", "branch", "steps", "compare", "timeline"):
                 raise ValueError(layout)
             items = board["items"]
@@ -145,6 +158,10 @@ def main():
     first = 0
     fallback = []
     for scene in plan["scenes"]:
+        if "image" not in scene:
+            boards.append(dict(scene, first=first))
+            first += len(scene["lines"])
+            continue
         name = scene["image"]
         asset = name + ".png"
         if not (work / asset).exists():

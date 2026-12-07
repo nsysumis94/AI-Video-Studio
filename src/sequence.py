@@ -6,6 +6,8 @@ from functools import lru_cache
 import numpy as np
 from PIL import Image, ImageDraw, ImageOps
 
+from diagram import draw_diagram
+
 SIZE = (1920, 1080)
 WHITE = "#f6faff"
 TEAL = "#57f1d1"
@@ -45,19 +47,23 @@ def make_renderer(folder, story, times, lines, font):
     def scene(index, t):
         board = scenes[index]
         end = cuts[index + 1] if index + 1 < len(cuts) else story["seconds"]
-        progress = ease((t - cuts[index]) / (end - cuts[index]))
-        movement = progress if index % 2 else 1 - progress
-        width = 2000 + 160 * movement
-        left = (2180 - width) * 0.5
-        top = (1227 - width * 9 / 16) * 0.5
-        image = photo(board["asset"]).resize(
-            SIZE,
-            Image.Resampling.BILINEAR,
-            box=(left, top, left + width, top + width * 9 / 16),
-        )
         layout = board["layout"]
         hero = layout == "hero"
-        image.paste(dark, mask=masks[hero])
+        accent = board.get("accent", TEAL)
+        if layout == "diagram" and "background" in board:
+            image = Image.new("RGB", SIZE, board["background"])
+        else:
+            progress = ease((t - cuts[index]) / (end - cuts[index]))
+            movement = progress if index % 2 else 1 - progress
+            width = 2000 + 160 * movement
+            left = (2180 - width) * 0.5
+            top = (1227 - width * 9 / 16) * 0.5
+            image = photo(board["asset"]).resize(
+                SIZE,
+                Image.Resampling.BILINEAR,
+                box=(left, top, left + width, top + width * 9 / 16),
+            )
+            image.paste(dark, mask=masks[hero])
         draw = ImageDraw.Draw(image)
 
         def text(x, y, value, size, color=WHITE, anchor="mm", limit=1690):
@@ -94,12 +100,31 @@ def make_renderer(folder, story, times, lines, font):
             draw.ellipse((x - 10, y - 10, x + 10, y + 10), fill=GOLD)
 
         enter = ease((t - cuts[index]) / 0.55)
-        text(109, 83, story["series"], 34, TEAL, "lm", 800)
+        if layout == "diagram":
+            ink = board.get("ink", WHITE)
+            first = board["first"]
+            boundaries = times[first : first + len(board["lines"]) + 1]
+            draw_diagram(image, board, boundaries, t, font)
+            draw.text((106, 80), story["series"], ink, font=font(32, True), anchor="lm")
+            draw.text(
+                (1810, 80),
+                board.get("label", ""),
+                ink,
+                font=font(32, True),
+                anchor="rm",
+            )
+            if board.get("show_title", True):
+                face = font(70, True)
+                if face.getlength(board["title"]) > 1690:
+                    raise ValueError("請縮短圖解標題")
+                draw.text((106, 208), board["title"], ink, font=face, anchor="lm")
+            return image
+        text(109, 83, story["series"], 34, accent, "lm", 800)
         text(1810, 83, board.get("label", ""), 32, MUTED, "rm", 780)
         if hero:
             text(108, 428 + 24 * (1 - enter), board["title"], 104, WHITE, "lm", 980)
-            text(108, 578, board.get("detail", ""), 96, TEAL, "lm", 980)
-            line([(110, 702), (110 + 640 * enter, 702)])
+            text(108, 578, board.get("detail", ""), 96, accent, "lm", 980)
+            line([(110, 702), (110 + 640 * enter, 702)], accent)
             return image
         text(108, 241 + 20 * (1 - enter), board["title"], 76, WHITE, "lm")
         items = board["items"]
@@ -169,19 +194,25 @@ def make_renderer(folder, story, times, lines, font):
 
     def render(t, cover=False):
         index = bisect_right(cuts, t) - 1
+        accent_color = scenes[index].get("accent", TEAL)
         image = scene(index, t)
         if cover:
             return image
         elapsed = t - cuts[index]
-        if index and elapsed < 0.36:
+        transition = scenes[index].get("transition", "auto")
+        if transition == "auto":
+            transition = "fade" if index % 2 else "wipe"
+        if index and elapsed < 0.36 and transition != "cut":
             previous = scene(index - 1, cuts[index] - 0.001)
             ratio = ease(elapsed / 0.36)
-            if index % 2:
+            if transition == "fade":
                 image = Image.blend(previous, image, ratio)
             else:
                 edge = round(1920 * ratio)
                 previous.paste(image.crop((0, 0, edge, 1080)), (0, 0))
-                ImageDraw.Draw(previous).line([(edge, 0), (edge, 1080)], TEAL, 5)
+                ImageDraw.Draw(previous).line(
+                    [(edge, 0), (edge, 1080)], accent_color, 5
+                )
                 image = previous
         draw = ImageDraw.Draw(image)
         i = bisect_right(times, t) - 1
@@ -195,7 +226,9 @@ def make_renderer(folder, story, times, lines, font):
             )
             draw.text((960, 957), lines[i], WHITE, font=face, anchor="mm")
         draw.line([(106, 1038), (1814, 1038)], EDGE, 4)
-        draw.line([(106, 1038), (106 + 1708 * t / story["seconds"], 1038)], TEAL, 4)
+        draw.line(
+            [(106, 1038), (106 + 1708 * t / story["seconds"], 1038)], accent_color, 4
+        )
         return image
 
     return render

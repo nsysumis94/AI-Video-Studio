@@ -68,6 +68,23 @@ if "--preview" in sys.argv:
             (480 * (j % 2), 270 * (j // 2)),
         )
     sheet.save(P / "preview.jpg", quality=92)
+    # Sample both movement and settled state. Paginate to bound memory for long scripts.
+    for scene_number, board in enumerate(S["boards"], 1):
+        if board["layout"] != "diagram":
+            continue
+        first = board["first"]
+        count = len(board["lines"])
+        for offset in range(0, count, 5):
+            rows = min(5, count - offset)
+            strip = Image.new("RGB", (960, 270 * rows))
+            for row in range(rows):
+                i = first + offset + row
+                for col, fraction in enumerate((0.35, 0.9)):
+                    at = times[i] + fraction * (times[i + 1] - times[i])
+                    strip.paste(frame(at).resize((480, 270)), (480 * col, 270 * row))
+            strip.save(
+                P / f"motion-{scene_number:02}-{offset // 5 + 1:02}.jpg", quality=91
+            )
     sys.exit()
 cmd = [
     "ffmpeg",

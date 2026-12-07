@@ -111,15 +111,16 @@ ffmpeg -i recording.m4a -ar 24000 -ac 1 episodes/my-video/narration.wav
 | 每幕欄位 | 意義 |
 |---|---|
 | layout | 下表的版型。首幕使用 hero |
-| image | images 內的代號，例如 desk 會載入 desk.png |
+| image | 純色 diagram 可省略。其餘使用 images 內的代號，例如 desk 會載入 desk.png |
 | title、detail | 主標題、hero 的第二行文字 |
 | label | 選填，右上角章節提示 |
 | lines | 依序顯示的字幕，每行一個字串，建議 8 至 22 字，保留朗讀標點。最後一幕 hero 可給空陣列作片尾 |
 | spoken | 選填，整幕實際朗讀稿。預設串接 lines。調整發音時盡量保留與字幕相同的字序 |
-| items | 圖解物件，每幕一至三個。格式為 [觸發字幕行號, 短標題, 說明]，由該幕第 1 行起算。相同行號同時出現 |
+| items | 傳統版型的圖解物件，每幕一至三個。格式為 [觸發字幕行號, 短標題, 說明]，由該幕第 1 行起算。相同行號同時出現 |
 
 | layout | 畫面行為 |
 |---|---|
+| diagram | [主題專屬圖層、動畫軌與逐句預覽](DIAGRAMS.md) |
 | hero | 照片、雙行大標題、動態底線 |
 | steps | 逐行顯示並強調當前步驟 |
 | flow | 水平節點，連線隨旁白往下一項移動 |
@@ -140,7 +141,7 @@ ffmpeg -i recording.m4a -ar 24000 -ac 1 episodes/my-video/narration.wav
 }
 ```
 
-若需要逐字觸發，將關鍵詞放在新字幕開頭，再微調時間碼。版型預設慢速運鏡，交替使用淡化與擦拭。需要自訂動畫、主色、轉場秒數或字幕大小時，可請 Codex 修改 [sequence.py](../src/sequence.py) 的繪圖設定。解析度與幀率固定為 1080p30。編碼與音量設定集中在 [render.py](../src/render.py)，預設 H.264、CRF 17、AAC 160 kbps、音量正規化目標 −16 LUFS。
+若需要逐字觸發，將關鍵詞放在新字幕開頭，再微調時間碼。版型預設慢速運鏡，交替使用淡化與擦拭。需要擴充繪圖能力、轉場秒數或字幕大小時，可請 Codex 修改 [sequence.py](../src/sequence.py) 的繪圖設定。解析度與幀率固定為 1080p30。編碼與音量設定集中在 [render.py](../src/render.py)，預設 H.264、CRF 17、AAC 160 kbps、音量正規化目標 −16 LUFS。
 
 ## 5. 驗收、校時與續作
 

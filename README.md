@@ -9,6 +9,7 @@
 | 第一次安裝、登入、確認方案與模型 | [安裝手冊](docs/INSTALL.md) |
 | 提供資料、調聲線、設計動畫、改字幕、續作 | [使用手冊](docs/USAGE.md) |
 | 安裝失敗、免費額度用完、校時或發布問題 | [排錯與維護](docs/OPERATIONS.md) |
+| 依題材設計拆解圖、路徑動畫與波形 | [動態圖解手冊](docs/DIAGRAMS.md) |
 | 看一份可執行的最小分鏡 | [plan.json](examples/plan.json) |
 
 ## 快速試跑
